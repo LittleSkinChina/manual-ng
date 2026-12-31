@@ -2,14 +2,14 @@
 const props = defineProps<{
   title: string;
   subtitle?: string;
-  link: string;
+  link?: string;
   target?: string;
 }>();
 </script>
 
 <template>
   <div class="ncard">
-    <a :href="props.link" :target="props.target">
+    <component :is="props.link ? 'a' : 'div'" :href="props.link" :target="props.target">
       <div class="ncardBody">
         <div class="card-title text">{{ props.title }}</div>
         <div class="card-subtitle text">{{ props.subtitle }}</div>
@@ -17,7 +17,7 @@ const props = defineProps<{
           <slot />
         </div>
       </div>
-    </a>
+    </component>
   </div>
 </template>
 
