@@ -4,6 +4,7 @@ outline: [2, 3]
 
 <script setup>
 import { faUser } from '@fortawesome/free-solid-svg-icons'
+import MainGroupNumber from '../components/MainGroupNumber.vue'
 </script>
 
 # 官方用户交流群
@@ -76,9 +77,7 @@ import { faUser } from '@fortawesome/free-solid-svg-icons'
 ### 主用户群 {#main}
 
 <CardGrid>
-    <NCard title="🐧 加入 QQ 群聊" link="https://qm.qq.com/q/4fwCRW487" target="_blank">
-    群名称：<code>[user@LittleSkin ~/group/QQ]$</code>，群号 <code>586146922</code>
-    </NCard>
+    <MainGroupNumber />
     <NCard title="✈ 加入 Telegram 群组" link="https://t.me/littleskin" target="_blank">
     群名称：<code>LittleSkin Official</code>，ID <code>littleskin</code>
     </NCard>
