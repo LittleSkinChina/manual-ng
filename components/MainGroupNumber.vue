@@ -190,6 +190,7 @@ dialog ul {
   background: var(--vp-c-danger-soft);
   color: var(--vp-c-danger-1);
   line-height: 32px;
+  text-align: center;
 }
 
 .warning strong {
