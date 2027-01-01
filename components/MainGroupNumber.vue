@@ -3,7 +3,7 @@ import { onBeforeUnmount, ref } from 'vue'
 import NCard from './NCard.vue'
 
 const dialog = ref<HTMLDialogElement>()
-const readingTime = 5000
+const readingTime = 3000
 const seconds = ref(readingTime / 1000)
 let remaining = readingTime
 let startedAt = 0
@@ -66,18 +66,24 @@ function decline() {
     <button type="button" aria-label="加入 QQ 群聊：查看主用户群加群须知" aria-haspopup="dialog" @click="showNotice" />
   </NCard>
   <dialog ref="dialog" aria-labelledby="group-notice" closedby="none" @cancel.prevent>
-    <strong id="group-notice" tabindex="-1" autofocus>👀 先别急着加群！</strong>
-    <p>在申请加群之前，请再次确认：</p>
+    <strong id="group-notice" tabindex="-1" autofocus>👀 在加群之前……</strong>
+    <p>你需要确认以下注意事项：</p>
     <ul>
-      <li>你已经认真阅读了<a href="#加群须知" target="_blank" rel="noopener">加群须知</a>，而不是直接划到了这里。</li>
-      <li>你已经知道自己的 <a href="https://littleskin.cn/user/profile" target="_blank" rel="noopener">UID</a> 是什么，并会在入群验证时正确填写。</li>
+      <li>你已经认真阅读了<a href="#加群须知" target="_blank" rel="noopener">加群须知</a>。</li>
+      <li>
+        <a href="https://littleskin.cn/user/profile" target="_blank" rel="noopener">UID</a>
+        <strong>不是</strong> UUID 或 角色名，请在入群验证时正确填写。
+      </li>
     </ul>
-    <p>还有一件非常重要的事情：</p>
+    <em class="hint">验证答案若<strong>被拒绝超过三次</strong>，我们将<strong>不再接受</strong>你的入群申请。</em>
+    <p>还有一件很重要的事情：</p>
     <div class="warning">
-      <strong v-for="n in 3" :key="n">请不要随意私聊管理人员！</strong>
+      <strong>请不要随意私聊管理员！</strong>
+      <strong>有问题请在群内公开提问！</strong>
     </div>
-    <p>重要的事情说三遍。</p>
-    <p>有问题请在群内公开提问。如果确实需要私聊，请先购买<a href="https://afdian.com/a/tnqzh123" target="_blank" rel="noopener">一对一服务</a>。</p>
+    <p>
+      如果确实需要私聊，请先购买<a href="https://afdian.com/a/tnqzh123" target="_blank" rel="noopener">一对一服务</a>。
+    </p>
     <div class="result">
       <button type="button" :disabled="seconds > 0" @click="joinGroup">
         我已阅读并同意<span v-if="seconds">（{{ seconds }} 秒）</span>
@@ -138,7 +144,7 @@ function decline() {
 
 dialog {
   margin: auto;
-  width: min(26rem, 100% - 2rem);
+  width: min(28rem, 100% - 2rem);
   max-height: calc(100% - 2rem);
   overflow: auto;
   overscroll-behavior: contain;
@@ -163,13 +169,34 @@ dialog ul {
   margin: 0.75rem 0;
 }
 
+.hint {
+  display: block;
+  margin: -0.35rem 0 0.75rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hint strong {
+  font-weight: 700;
+}
+
 .warning {
   display: grid;
-  padding: 0.75rem clamp(0.5rem, 3vw, 1rem);
+  gap: 0.35rem;
+  padding: 0.85rem clamp(0.5rem, 3vw, 1rem);
   border-radius: 8px;
   background: var(--vp-c-danger-soft);
   color: var(--vp-c-danger-1);
-  line-height: 1.75;
+  line-height: 32px;
+}
+
+.warning strong {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 32px;
 }
 
 .result {
